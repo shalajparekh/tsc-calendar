@@ -3,7 +3,7 @@
 import React from "react";
 import { CalendarEvent, Region } from "@/types";
 import { formatTime } from "@/lib/date-utils";
-import { getUserById } from "@/data/mock-users";
+import { useUsers } from "@/context/UserContext";
 import { getSquadById } from "@/data/mock-squads";
 
 interface EventCardProps {
@@ -38,6 +38,7 @@ const eventTypeColors: Record<string, { bg: string; text: string }> = {
 };
 
 export function EventCard({ event, onClick, compact = false }: EventCardProps) {
+  const { getUserById } = useUsers();
   const colors = regionColors[event.region];
   const typeColors = eventTypeColors[event.type] || eventTypeColors.Meeting;
   const user = event.userId ? getUserById(event.userId) : null;

@@ -2,15 +2,16 @@
 
 import React from "react";
 import { useShifts } from "@/context/ShiftContext";
-import { getUserById } from "@/data/mock-users";
+import { useUsers } from "@/context/UserContext";
 import { getSquadById } from "@/data/mock-squads";
 import { Badge, getRegionBadgeVariant } from "@/components/ui/Badge";
 import { format } from "date-fns";
 
 export function PeopleOnLeave() {
   const { getLeavesForDate, leaves } = useShifts();
+  const { users, getUserById } = useUsers();
   const today = new Date().toISOString().split("T")[0];
-  const todayLeaves = getLeavesForDate(today);
+  const todayLeaves = getLeavesForDate(today, undefined, users);
 
   // Also get upcoming leaves for the next 7 days
   const upcomingLeaves = leaves

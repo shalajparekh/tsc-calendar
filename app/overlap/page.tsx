@@ -5,14 +5,15 @@ import { TopHeader } from "@/components/layout/TopHeader";
 import { Badge } from "@/components/ui/Badge";
 import { useCalendar } from "@/context/CalendarContext";
 import { useCurrentUser } from "@/context/AuthContext";
+import { useUsers } from "@/context/UserContext";
 import { overlapWindows } from "@/data/overlap-windows";
-import { getUserById } from "@/data/mock-users";
 import { formatTime, getTimezoneAbbr } from "@/lib/date-utils";
 import { CalendarEvent, Region } from "@/types";
 
 export default function OverlapPage() {
   const { events } = useCalendar();
   const { currentUser } = useCurrentUser();
+  const { getUserById } = useUsers();
   const handovers = events.filter((e) => e.type === "Handover");
 
   // Group handovers by overlap window

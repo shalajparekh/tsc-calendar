@@ -2,11 +2,12 @@
 
 import React from "react";
 import { useCalendar } from "@/context/CalendarContext";
-import { getUserById } from "@/data/mock-users";
+import { useUsers } from "@/context/UserContext";
 import { formatTime } from "@/lib/date-utils";
 
 export function TodayHandovers() {
   const { getTodayHandovers } = useCalendar();
+  const { getUserById } = useUsers();
   const handovers = getTodayHandovers();
 
   return (

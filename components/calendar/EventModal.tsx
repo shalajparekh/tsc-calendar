@@ -8,8 +8,8 @@ import { Select } from "@/components/ui/Select";
 import { Textarea } from "@/components/ui/Textarea";
 import { CalendarEvent, EventType, Region } from "@/types";
 import { useCalendar } from "@/context/CalendarContext";
+import { useUsers } from "@/context/UserContext";
 import { mockSquads } from "@/data/mock-squads";
-import { mockUsers, getTSMs } from "@/data/mock-users";
 
 interface EventModalProps {
   isOpen: boolean;
@@ -51,6 +51,7 @@ const initialFormData: FormData = {
 
 export function EventModal({ isOpen, onClose, event }: EventModalProps) {
   const { addEvent, updateEvent, deleteEvent } = useCalendar();
+  const { users, getTSMs } = useUsers();
   const [formData, setFormData] = useState<FormData>(initialFormData);
   const [isDeleting, setIsDeleting] = useState(false);
 
@@ -150,7 +151,7 @@ export function EventModal({ isOpen, onClose, event }: EventModalProps) {
 
   const userOptions = [
     { value: "", label: "Select User (Optional)" },
-    ...mockUsers.map((user) => ({
+    ...users.map((user) => ({
       value: user.id,
       label: `${user.name} (${user.role})`,
     })),

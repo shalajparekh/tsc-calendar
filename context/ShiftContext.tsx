@@ -16,7 +16,7 @@ interface ShiftContextType {
   getUserShiftForDate: (userId: string, date: string) => UserShift | undefined;
   getShiftsForDate: (date: string, region?: Region) => UserShift[];
   isUserOnLeave: (userId: string, date: string) => LeaveRecord | undefined;
-  getLeavesForDate: (date: string, region?: Region) => LeaveRecord[];
+  getLeavesForDate: (date: string, region?: Region, users?: User[]) => LeaveRecord[];
   getAvailableUsers: (date: string, region?: Region, shift?: ShiftType, users?: User[]) => { available: User[]; onLeave: User[] };
 }
 
@@ -108,7 +108,7 @@ export function ShiftProvider({ children }: ShiftProviderProps) {
   );
 
   const getLeavesForDate = useCallback(
-    (date: string, region?: Region): LeaveRecord[] => {
+    (date: string, region?: Region, users?: User[]): LeaveRecord[] => {
       const dateLeaves = leaves.filter(
         (leave) =>
           leave.status === "Approved" &&
@@ -119,8 +119,9 @@ export function ShiftProvider({ children }: ShiftProviderProps) {
       if (!region) return dateLeaves;
 
       // Filter by region using user data
+      const allUsers = users || [];
       return dateLeaves.filter((leave) => {
-        const user = mockUsers.find((u) => u.id === leave.userId);
+        const user = allUsers.find((u) => u.id === leave.userId);
         return user?.region === region;
       });
     },

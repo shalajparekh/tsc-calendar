@@ -9,11 +9,12 @@ import { Badge, getRegionBadgeVariant } from "@/components/ui/Badge";
 import { useCurrentUser } from "@/context/AuthContext";
 import { canManageSquads } from "@/lib/permissions";
 import { mockSquads, getSquadById } from "@/data/mock-squads";
-import { mockUsers, getUserById, getTSMs } from "@/data/mock-users";
+import { useUsers } from "@/context/UserContext";
 import { Squad, Region } from "@/types";
 
 export default function TeamsPage() {
   const { currentUser } = useCurrentUser();
+  const { users, getUserById, getTSMs } = useUsers();
   const canEdit = canManageSquads(currentUser);
   const [selectedSquad, setSelectedSquad] = useState<Squad | null>(null);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -152,7 +153,7 @@ export default function TeamsPage() {
         {/* Team Members by Region */}
         <div className="mt-8 grid grid-cols-3 gap-6">
           {(["APAC", "EMEA", "AMER"] as Region[]).map((region) => {
-            const regionUsers = mockUsers.filter((u) => u.region === region);
+            const regionUsers = users.filter((u) => u.region === region);
             const colorMap = {
               APAC: { border: "border-apac/30", bg: "bg-apac/5", accent: "text-apac" },
               EMEA: { border: "border-emea/30", bg: "bg-emea/5", accent: "text-emea" },
@@ -218,6 +219,7 @@ function EditSquadModal({
   onClose: () => void;
   squad: Squad;
 }) {
+  const { users, getTSMs } = useUsers();
   const [formData, setFormData] = useState({
     tsmId: squad.tsmId,
     seniorManagerId: squad.seniorManagerId,
@@ -235,7 +237,7 @@ function EditSquadModal({
 
   const managerOptions = [
     { value: "", label: "Select Manager" },
-    ...mockUsers
+    ...users
       .filter((u) => ["SeniorManager", "Director", "SeniorDirector"].includes(u.role))
       .map((user) => ({
         value: user.id,
